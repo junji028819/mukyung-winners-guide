@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>무경위너스클럽 첫 방문 가이드</title>
+<meta name="description" content="무경차트 공식 커뮤니티 무경위너스클럽에 처음 오신 분을 위한 안내입니다.">
+<style>
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --surface-2:#f8fafb;
+  --ink:#17191d; --ink-2:#59616c; --ink-3:#929aa5;
+  --line:#e9edf1; --line-2:#d8dee5;
+  --green:#03c75a; --green-d:#02a94c; --green-ink:#018a3e;
+  --green-soft:#eafaf0; --green-tint:rgba(3,199,90,.10);
+  --blue:#2563eb; --blue-soft:#eef3ff;
+  --amber:#b4771a; --amber-soft:#fef6e7;
+  --sh-1:0 1px 2px rgba(23,25,29,.04);
+  --sh-2:0 1px 2px rgba(23,25,29,.04),0 8px 24px -8px rgba(23,25,29,.10);
+  --r-s:8px; --r-m:12px; --r-l:18px;
+  --sans:-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Consolas,"D2Coding",monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --w:720px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all;}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;}
+ul,ol{padding:0;list-style:none;}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+a{color:var(--green-ink);text-decoration:none;}
+a:hover{text-decoration:underline;}
+img{max-width:100%;height:auto;display:block;}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px;}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+/* ── 헤더 ── */
+.hd{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);}
+.hd__bar{height:3px;background:var(--line);overflow:hidden;}
+.hd__fill{height:100%;width:0;background:var(--green);transition:width .35s var(--ease);}
+.hd__in{max-width:calc(var(--w) + 64px);margin:0 auto;padding:0 clamp(16px,3vw,32px);height:56px;display:flex;align-items:center;gap:12px;}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.brand__logo{width:28px;height:28px;flex:none;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;}
+.brand__logo img{width:100%;height:100%;object-fit:contain;}
+.brand__name b{font-size:14px;font-weight:750;letter-spacing:-.02em;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brand__name span{font-size:11px;color:var(--ink-3);display:block;}
+.hd__step{font-family:var(--mono);font-size:12px;color:var(--ink-3);white-space:nowrap;flex:none;}
+.hd__step b{color:var(--ink);font-size:13px;}
+.hd__cafe{display:flex;align-items:center;gap:5px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;transition:.16s;flex:none;}
+.hd__cafe:hover{border-color:var(--green);color:var(--green-ink);background:var(--green-soft);text-decoration:none;}
+.hd__cafe svg{flex:none;}
+
+/* ── 섹션 베이스 ── */
+.sec{padding:clamp(52px,8vw,88px) clamp(16px,3vw,32px);}
+.sec--alt{background:var(--surface);}
+.sec__w{max-width:var(--w);margin:0 auto;}
+
+.chap{display:flex;align-items:center;gap:8px;margin-bottom:20px;}
+.chap__n{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--green-ink);background:var(--green-soft);padding:3px 9px;border-radius:6px;letter-spacing:.03em;}
+.chap__l{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--ink-3);}
+
+.sec h2{font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.038em;line-height:1.3;margin-bottom:.45em;}
+.sec h2 em{font-style:normal;color:var(--green-ink);}
+.sec h3{font-size:clamp(16px,1.5vw,19px);font-weight:750;letter-spacing:-.025em;margin:2.2em 0 .6em;display:flex;align-items:center;gap:9px;}
+.sec h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--green);flex:none;}
+.lede{font-size:15px;color:var(--ink-2);max-width:44em;margin-bottom:1.4em;}
+p{color:var(--ink-2);font-size:15px;}
+p+p{margin-top:.75em;}
+strong{color:var(--ink);font-weight:700;}
+.fine{font-size:13px;color:var(--ink-3);line-height:1.7;}
+.hr{height:1px;background:var(--line);border:0;margin:2em 0;}
+
+/* ── 다음 CTA ── */
+.sec-next{margin-top:40px;padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.sec-next__label{font-size:13px;color:var(--ink-3);}
+.sec-next__btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:99px;background:var(--green);color:#fff;font-size:13.5px;font-weight:750;letter-spacing:-.02em;text-decoration:none;transition:background .16s;white-space:nowrap;}
+.sec-next__btn:hover{background:var(--green-d);text-decoration:none;}
+
+/* ── 히어로 ── */
+.sec--hero{background:radial-gradient(130% 160% at 90% -5%,var(--green-tint) 0%,transparent 55%),var(--surface);padding-top:clamp(60px,10vw,100px);padding-bottom:clamp(52px,8vw,88px);}
+.hero__badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:750;color:var(--green-ink);background:var(--green-soft);border:1px solid rgba(3,199,90,.2);padding:5px 13px;border-radius:99px;margin-bottom:20px;letter-spacing:-.01em;}
+.hero__badge::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;flex:none;}
+.hero h1{font-size:clamp(28px,4vw,50px);font-weight:850;letter-spacing:-.042em;line-height:1.2;margin-bottom:.35em;}
+.hero h1 em{font-style:normal;color:var(--green-ink);}
+.hero__sub{font-size:clamp(15px,1.2vw,17px);color:var(--ink-2);max-width:38em;margin-bottom:28px;}
+.vp{display:grid;gap:9px;margin:22px 0 30px;}
+.vp li{display:flex;align-items:flex-start;gap:11px;font-size:15px;color:var(--ink-2);}
+.vp li::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;flex:none;margin-top:.65em;opacity:.7;}
+.vp li strong{color:var(--ink);}
+.hero__cta{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:99px;background:var(--green);color:#fff;font-size:15.5px;font-weight:750;letter-spacing:-.025em;text-decoration:none;transition:background .16s,transform .14s;box-shadow:0 4px 16px rgba(3,199,90,.28);}
+.hero__cta:hover{background:var(--green-d);transform:translateY(-1px);text-decoration:none;}
+.hero__meta{margin-top:16px;font-size:13px;color:var(--ink-3);}
+
+/* ── 타일 (about) ── */
+.tiles{display:grid;gap:12px;margin:1.4em 0;}
+.tile{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;padding:20px;border-radius:var(--r-m);background:var(--surface-2);border:1px solid var(--line);}
+.tile__ico{width:32px;height:32px;border-radius:9px;background:var(--green-soft);border:1px solid rgba(3,199,90,.18);display:grid;place-items:center;flex:none;}
+.tile__ico svg{width:16px;height:16px;color:var(--green-ink);}
+.tile__t{font-size:15px;font-weight:750;letter-spacing:-.02em;color:var(--ink);margin-bottom:3px;}
+.tile__d{font-size:14px;color:var(--ink-2);line-height:1.65;}
+
+/* ── 목적 카드 (contents) ── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:1.4em 0;}
+.pcard{border:1px solid var(--line);border-radius:var(--r-m);padding:22px;background:var(--surface);display:flex;flex-direction:column;gap:9px;transition:border-color .18s,box-shadow .18s;}
+.pcard:hover{border-color:rgba(3,199,90,.4);box-shadow:0 0 0 3px var(--green-tint);}
+.pcard__who{font-size:12px;font-weight:750;color:var(--green-ink);background:var(--green-soft);padding:3px 10px;border-radius:99px;display:inline-block;letter-spacing:-.01em;align-self:flex-start;}
+.pcard__t{font-size:16px;font-weight:800;letter-spacing:-.025em;color:var(--ink);}
+.pcard__d{font-size:14px;color:var(--ink-2);flex:1;line-height:1.65;}
+.pcard__links{display:flex;flex-wrap:wrap;gap:6px;}
+.pcard__link{font-size:12.5px;font-weight:700;color:var(--green-ink);background:var(--green-soft);padding:4px 11px;border-radius:6px;text-decoration:none;transition:.14s;}
+.pcard__link:hover{background:rgba(3,199,90,.18);text-decoration:none;}
+
+/* ── 차트 비교 ── */
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:1.6em 0;}
+.cmp__i{border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--surface);}
+.cmp__i--mk{border-color:rgba(3,199,90,.3);}
+.cmp__h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);}
+.cmp__k{font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink-2);}
+.cmp__i--mk .cmp__k{color:var(--green-ink);}
+.cmp__when{font-size:11px;color:var(--ink-3);font-family:var(--mono);}
+.cmp__img{width:100%;display:block;}
+.cmp__b{padding:14px 16px;}
+.cmp__d{font-size:13.5px;color:var(--ink-2);line-height:1.65;}
+
+/* ── 경로 (roadmap) ── */
+.path{margin:1.6em 0;}
+.pstep{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 16px;}
+.pstep__l{display:flex;flex-direction:column;align-items:center;}
+.pstep__num{width:40px;height:40px;border-radius:50%;background:var(--green-soft);border:2px solid rgba(3,199,90,.25);color:var(--green-ink);font-family:var(--mono);font-size:14px;font-weight:800;display:grid;place-items:center;flex:none;}
+.pstep__line{width:2px;flex:1;background:var(--line-2);margin:4px 0;min-height:24px;}
+.pstep:last-child .pstep__line{display:none;}
+.pstep__r{padding-bottom:32px;}
+.pstep:last-child .pstep__r{padding-bottom:0;}
+.pstep__t{font-size:16px;font-weight:750;letter-spacing:-.025em;color:var(--ink);margin:7px 0 4px;}
+.pstep__d{font-size:14px;color:var(--ink-2);margin-bottom:10px;line-height:1.65;}
+.pstep__time{font-size:12px;color:var(--ink-3);margin-bottom:10px;}
+.pstep__btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:700;color:var(--green-ink);text-decoration:none;transition:.16s;margin-right:8px;margin-bottom:6px;}
+.pstep__btn:hover{background:var(--green-soft);border-color:var(--green);text-decoration:none;}
+.pstep__btn svg{width:12px;height:12px;flex:none;}
+
+/* ── 시장 선택 갈림길 ── */
+.fork{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px;}
+.fork__c{border:1px solid var(--line);border-radius:var(--r-m);padding:20px;background:var(--surface);position:relative;overflow:hidden;text-decoration:none;display:block;transition:border-color .18s,box-shadow .18s;}
+.fork__c::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
+.fork__c:hover{border-color:var(--green);box-shadow:0 0 0 3px var(--green-tint);text-decoration:none;}
+.fork__label{font-size:12px;color:var(--ink-3);font-weight:650;margin-bottom:5px;}
+.fork__t{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:6px;}
+.fork__d{font-size:13.5px;color:var(--ink-2);line-height:1.6;}
+.fork__go{display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:13px;font-weight:750;color:var(--green-ink);}
+.fork__go svg{width:12px;height:12px;}
+
+/* ── 이미지 블록 ── */
+.imgb{margin:16px 0;}
+.imgb img{border-radius:var(--r-m);border:1px solid var(--line);background:var(--surface-2);}
+.imgb figcaption{margin-top:8px;font-size:13px;color:var(--ink-3);line-height:1.6;}
+
+/* ── 노트 ── */
+.note{margin:1.3em 0;padding:15px 16px 15px 42px;border-radius:var(--r-m);background:var(--blue-soft);font-size:14px;color:var(--ink-2);line-height:1.7;position:relative;}
+.note::before{content:"i";position:absolute;left:15px;top:15px;width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;font-family:var(--mono);}
+.note--tip{background:var(--green-soft);}
+.note--tip::before{content:"✓";background:var(--green);font-size:10px;}
+.note--warn{background:var(--amber-soft);}
+.note--warn::before{content:"!";background:var(--amber);}
+.note b{color:var(--ink);font-weight:750;}
+
+/* ── 등급표 ── */
+.grade-wrap{margin:1.2em 0;border:1px solid var(--line);border-radius:var(--r-m);overflow:hidden;overflow-x:auto;}
+.grade-table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px;}
+.grade-table th,.grade-table td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+.grade-table thead th{background:var(--surface-2);font-size:12px;letter-spacing:.02em;color:var(--ink-3);font-weight:750;white-space:nowrap;}
+.grade-table tbody td{color:var(--ink-2);}
+.grade-table tbody td:first-child{color:var(--ink);white-space:nowrap;}
+.grade-table tbody tr:last-child td{border-bottom:0;}
+.gname{display:flex;align-items:center;gap:7px;}
+.gname img{width:14px;height:14px;image-rendering:auto;}
+.gpaid{font-size:11.5px;font-weight:700;color:var(--green-ink);background:var(--green-soft);padding:2px 7px;border-radius:4px;margin-left:4px;}
+
+/* ── 정회원 카드 ── */
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:1.4em 0;}
+.pcard2{border:1px solid var(--line);border-radius:var(--r-m);padding:18px;background:var(--surface);}
+.pcard2__n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--green-ink);background:var(--green-soft);display:inline-block;padding:2px 8px;border-radius:5px;margin-bottom:8px;}
+.pcard2__t{font-size:14.5px;font-weight:750;letter-spacing:-.02em;color:var(--ink);margin-bottom:4px;}
+.pcard2__d{font-size:13.5px;color:var(--ink-2);line-height:1.65;}
+.pcta{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:99px;border:1.5px solid var(--green);color:var(--green-ink);font-size:14px;font-weight:750;text-decoration:none;transition:.16s;margin-top:20px;}
+.pcta:hover{background:var(--green);color:#fff;text-decoration:none;}
+.pcta svg{width:14px;height:14px;}
+
+/* ── FAQ ── */
+.faq{margin:1.4em 0;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-item:first-child{border-top:1px solid var(--line);}
+.faq-q{width:100%;text-align:left;padding:16px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+.faq-q:hover{color:var(--green-ink);}
+.faq-ico{width:20px;height:20px;flex:none;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;transition:transform .2s,background .16s;margin-top:2px;}
+.faq-ico svg{width:10px;height:10px;}
+.faq-item.is-open .faq-ico{transform:rotate(180deg);background:var(--green-soft);border-color:rgba(3,199,90,.3);}
+.faq-a{display:none;padding:0 0 18px;font-size:14.5px;color:var(--ink-2);line-height:1.72;}
+.faq-item.is-open .faq-a{display:block;}
+.faq-a a{font-weight:700;color:var(--green-ink);}
+
+/* ── 리스트 ── */
+.list{display:grid;gap:.6em;margin:1em 0;}
+.list li{position:relative;padding-left:16px;color:var(--ink-2);font-size:15px;}
+.list li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--green);opacity:.5;}
+.list li strong{color:var(--ink);}
+
+/* ── 푸터 ── */
+.foot{border-top:1px solid var(--line);padding:36px clamp(16px,3vw,32px);text-align:center;background:var(--surface);}
+.foot__cta{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:99px;background:var(--green);color:#fff;font-size:15px;font-weight:750;text-decoration:none;transition:background .16s;margin-bottom:20px;}
+.foot__cta:hover{background:var(--green-d);text-decoration:none;}
+.foot__meta{font-size:12.5px;color:var(--ink-3);line-height:1.9;}
+.foot__meta b{color:var(--ink-2);font-weight:650;}
+
+/* ── 반응형 ── */
+@media(max-width:600px){
+  .brand__name span{display:none;}
+  .hd__cafe span{display:none;}
+  .cmp,.pgrid,.fork,.pcards{grid-template-columns:1fr;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+}
+@media print{
+  .hd,.sec-next,.foot__cta{display:none !important;}
+  .sec{padding:20px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+  HEADER
+══════════════════════════════════════════════ -->
+<header class="hd">
+  <div class="hd__bar"><div class="hd__fill" id="progFill"></div></div>
+  <div class="hd__in">
+    <div class="brand">
+      <div class="brand__logo">
+        <img src="guide_images/logo-mark.png" alt="무경차트 로고" width="28" height="28">
+      </div>
+      <div class="brand__name">
+        <b>무경위너스클럽</b>
+        <span>무경차트 공식 커뮤니티</span>
+      </div>
+    </div>
+    <div class="hd__step"><b id="stepNow">1</b> / <span id="stepAll">7</span></div>
+    <a href="https://cafe.naver.com/pickm" target="_blank" rel="noopener" class="hd__cafe">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      <span>카페 바로가기</span>
+    </a>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════
+  HERO
+══════════════════════════════════════════════ -->
+<section id="s-hero" class="sec sec--hero">
+  <div class="sec__w">
+    <div class="hero__badge">무경차트 공식 커뮤니티</div>
+    <h1>처음 오셨나요?<br><em>무경위너스클럽</em> 안내입니다</h1>
+    <p class="hero__sub">무경위너스클럽은 차트 분석 서비스 무경차트의 네이버 공식 커뮤니티입니다.<br>
+    이 안내를 따라가시면 1분 안에 카페에서 필요한 자료를 찾으실 수 있습니다.</p>
+
+    <ul class="vp" role="list">
+      <li><strong>시장 일정과 주요 공지</strong> — 경제지표 발표일정, 휴장 공지, 핵심 뉴스</li>
+      <li><strong>초보 학습자료</strong> — 왕초보 스터디, 기초강의, 무경차트 신호 해설</li>
+      <li><strong>시장별 차트 복기와 분석자료</strong> — 해외·국내선물, 주식·코인</li>
+      <li><strong>무경차트 활용자료</strong> — 매매일지, 회원 투자수익 복기</li>
+    </ul>
+
+    <a href="#s1" class="hero__cta">
+      안내 시작하기
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </a>
+    <p class="hero__meta">약 5분 분량 · 아무 항목이나 직접 보셔도 됩니다</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  01 · ABOUT
+══════════════════════════════════════════════ -->
+<section id="s1" data-step="1" class="sec sec--alt">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">01</span><span class="chap__l">ABOUT</span></div>
+    <h2>무경위너스클럽은<br><em>어떤 곳인가요?</em></h2>
+    <p class="lede">무경차트를 활용하는 실전 트레이더들이 모여 정보를 공유하고 소통하는 커뮤니티입니다.</p>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="tile__t">매일 채워지는 시장 정보</div>
+          <div class="tile__d">전 세계 경제지표 발표일정, 휴장 공지, 해외·국내선물 복기차트, 핵심 경제뉴스 등 매매 전에 확인하면 도움이 되는 자료가 꾸준히 업데이트됩니다.</div>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="tile__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <div>
+          <div class="tile__t">단계별로 정리된 학습자료</div>
+          <div class="tile__d">주식·선물옵션 기초부터 무경차트 기초강의, 14가지 신호 해설까지 순서대로 따라갈 수 있도록 게시판별로 나뉘어 있습니다.</div>
+        </div>
+      </div>
+      <div class="tile">
+        <div class="tile__ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="tile__t">회원들의 매매일지와 복기</div>
+          <div class="tile__d">무경차트를 활용해 매매한 회원들의 투자수익일지를 확인하실 수 있습니다. 실제 진입·청산 자리를 보며 참고하실 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-next">
+      <span class="sec-next__label">다음 안내</span>
+      <a href="#s2" class="sec-next__btn">카페에서 볼 수 있는 것들 →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  02 · CONTENTS
+══════════════════════════════════════════════ -->
+<section id="s2" data-step="2" class="sec">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">02</span><span class="chap__l">CONTENTS</span></div>
+    <h2>이 카페에서<br><em>무엇을 볼 수 있나요?</em></h2>
+    <p class="lede">목적에 맞는 자료를 찾아보세요.</p>
+
+    <div class="pgrid">
+      <div class="pcard">
+        <span class="pcard__who">처음 배우는 분</span>
+        <div class="pcard__t">왕초보 스터디 &amp; 기초강의</div>
+        <p class="pcard__d">주식과 선물옵션의 차이, 캔들과 패턴, 증거금 등 기초 개념부터 무경차트 기초강의(전 8편)까지 단계별로 볼 수 있습니다.</p>
+        <div class="pcard__links">
+          <a href="https://cafe.naver.com/f-e/cafes/31766176/menus/20" target="_blank" rel="noopener" class="pcard__link">왕초보 스터디</a>
+          <a href="https://cafe.naver.com/f-e/cafes/31766176/menus/16" target="_blank" rel="noopener" class="pcard__link">기초강의</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <span class="pcard__who">시장 흐름·일정 확인</span>
+        <div class="pcard__t">경제지표 일정 &amp; 복기차트</div>
+        <p class="pcard__d">변동성이 커지는 날을 미리 확인할 수 있는 경제지표 발표일정, 해외·국내선물 복기차트, 핵심 경제뉴스가 매일 업로드됩니다.</p>
+        <div class="pcard__links">
+          <a href="https://cafe.naver.com/pickm" target="_blank" rel="noopener" class="pcard__link">카페에서 보기</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <span class="pcard__who">무경차트 활용 학습</span>
+        <div class="pcard__t">신호 해설 &amp; 활용자료</div>
+        <p class="pcard__d">무경차트 14가지 매매신호 용어 해설부터 회원들이 직접 작성한 매매일지와 복기자료까지 볼 수 있습니다.</p>
+        <div class="pcard__links">
+          <a href="https://cafe.naver.com/apal/11" target="_blank" rel="noopener" class="pcard__link">매매신호 익히기</a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <span class="pcard__who">질문하고 소통</span>
+        <div class="pcard__t">질문게시판 &amp; 자유게시판</div>
+        <p class="pcard__d">가입인사를 작성해 일반회원이 되시면 질문있어요, 자유게시판, 무경차트 후기 게시판에 직접 글을 남기실 수 있습니다.</p>
+        <div class="pcard__links">
+          <a href="https://cafe.naver.com/pickm" target="_blank" rel="noopener" class="pcard__link">카페 바로가기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-next">
+      <span class="sec-next__label">다음 안내</span>
+      <a href="#s3" class="sec-next__btn">무경차트 간략히 보기 →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  03 · SIGNAL
+══════════════════════════════════════════════ -->
+<section id="s3" data-step="3" class="sec sec--alt">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">03</span><span class="chap__l">SIGNAL</span></div>
+    <h2>무경차트는<br><em>무엇인가요?</em></h2>
+
+    <p>무경차트는 실시간 시장 데이터를 분석해 <strong>매매 흐름을 구조화하고 차트 위에 시각화한 분석 도구</strong>입니다. 복잡한 보조지표 해석 없이도 차트에 나타나는 신호의 흐름을 보며 지지·저항 구간과 시장 흐름을 참고할 수 있도록 설계되어 있습니다.</p>
+
+    <div class="note">
+      무경차트는 <b>참고 도구</b>입니다. 신호는 시장 흐름 분석을 돕는 용도이며, 활용 결과는 개인의 숙련도와 시장 상황에 따라 다를 수 있습니다.
+    </div>
+
+    <h3>일반 차트와 무경차트의 차이</h3>
+
+    <div class="cmp">
+      <figure class="cmp__i">
+        <div class="cmp__h">
+          <span class="cmp__k">일반 차트</span>
+          <span class="cmp__when">2019.07.08 캐나다달러</span>
+        </div>
+        <img src="guide_images/01a-chart-normal.png" alt="2019년 7월 8일 캐나다달러를 일반 증권사 차트로 본 화면 — 캔들과 이동평균선만 표시" class="cmp__img" loading="lazy" width="600" height="360">
+        <div class="cmp__b">
+          <p class="cmp__d">캔들과 이동평균선으로 구성되며, 과거부터 현재까지의 흐름을 확인할 수 있습니다.</p>
+        </div>
+      </figure>
+      <figure class="cmp__i cmp__i--mk">
+        <div class="cmp__h">
+          <span class="cmp__k">무경차트</span>
+          <span class="cmp__when">2019.07.08 캐나다달러</span>
+        </div>
+        <img src="guide_images/01b-chart-mk.png" alt="같은 날 같은 종목을 무경차트로 본 화면 — 캔들 위에 무경차트 자체 개발 신호들이 함께 표시" class="cmp__img" loading="lazy" width="600" height="360">
+        <div class="cmp__b">
+          <p class="cmp__d">캔들과 함께 무경차트 자체 개발 신호들이 표시되어, 지지·저항 자리를 직관적으로 참고할 수 있습니다.</p>
+        </div>
+      </figure>
+    </div>
+
+    <h3>14가지 신호를 더 알고 싶다면</h3>
+    <p>신호 용어와 해설은 카페 게시판에서 그림과 함께 확인하실 수 있습니다.</p>
+    <a href="https://cafe.naver.com/apal/11" target="_blank" rel="noopener" class="pstep__btn" style="margin-top:12px;display:inline-flex;">
+      매매신호 익히기
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+
+    <div class="sec-next">
+      <span class="sec-next__label">다음 안내</span>
+      <a href="#s4" class="sec-next__btn">처음 보는 순서 안내 →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  04 · ROADMAP
+══════════════════════════════════════════════ -->
+<section id="s4" data-step="4" class="sec">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">04</span><span class="chap__l">ROADMAP</span></div>
+    <h2>처음 오셨다면<br><em>이 순서로 보세요</em></h2>
+    <p class="lede">운영 측이 권장하는 순서입니다. 하나씩 따라가시면 카페에 익숙해지실 수 있습니다.</p>
+
+    <div class="path">
+
+      <div class="pstep">
+        <div class="pstep__l" aria-hidden="true">
+          <div class="pstep__num">1</div>
+          <div class="pstep__line"></div>
+        </div>
+        <div class="pstep__r">
+          <div class="pstep__t">가입인사 작성하기</div>
+          <p class="pstep__d"><strong>[0. 웰컴 무경차트 › 가입인사]</strong> 게시판에 가입인사를 남기면 <strong>일반회원으로 자동 등업</strong>됩니다. 등업되면 스터디 자료, 질문 게시판 등 더 많은 게시판을 이용하실 수 있습니다.</p>
+          <div class="pstep__time">⏱ 약 2분</div>
+          <a href="https://cafe.naver.com/ca-fe/cafes/31766176/menus/11/articles/write?boardType=L" target="_blank" rel="noopener" class="pstep__btn">
+            가입인사 작성하기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep__l" aria-hidden="true">
+          <div class="pstep__num">2</div>
+          <div class="pstep__line"></div>
+        </div>
+        <div class="pstep__r">
+          <div class="pstep__t">필수 공지 확인하기</div>
+          <p class="pstep__d">카페 운영 규정과 최신 공지사항을 확인합니다. 게시글 작성 규칙, 등급 조건 등 카페 이용에 필요한 내용이 담겨 있습니다.</p>
+          <div class="pstep__time">⏱ 약 3분</div>
+          <a href="https://cafe.naver.com/pickm" target="_blank" rel="noopener" class="pstep__btn">
+            공지사항 보기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep__l" aria-hidden="true">
+          <div class="pstep__num">3</div>
+          <div class="pstep__line"></div>
+        </div>
+        <div class="pstep__r">
+          <div class="pstep__t">왕초보 스터디 &amp; 기초강의 보기</div>
+          <p class="pstep__d">투자가 처음이라면 왕초보 스터디에서 기본 개념을 익히세요. 무경차트 기초강의(전 8편)에서는 신호 활용 원리, 멘탈·손절 기준 등을 다룹니다.</p>
+          <div class="pstep__time">⏱ 자신의 속도로</div>
+          <a href="https://cafe.naver.com/f-e/cafes/31766176/menus/20" target="_blank" rel="noopener" class="pstep__btn">
+            왕초보 스터디
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <a href="https://cafe.naver.com/f-e/cafes/31766176/menus/16" target="_blank" rel="noopener" class="pstep__btn">
+            기초강의
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep__l" aria-hidden="true">
+          <div class="pstep__num">4</div>
+          <div class="pstep__line"></div>
+        </div>
+        <div class="pstep__r">
+          <div class="pstep__t">무경차트 신호 익히기</div>
+          <p class="pstep__d">무경차트의 핵심 14가지 매매신호 용어를 그림과 함께 익힙니다. 신호의 이름과 형태를 미리 알아두면 복기자료나 방송을 볼 때 훨씬 이해하기 쉽습니다.</p>
+          <div class="pstep__time">⏱ 약 10분</div>
+          <a href="https://cafe.naver.com/apal/11" target="_blank" rel="noopener" class="pstep__btn">
+            매매신호 익히기
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="pstep">
+        <div class="pstep__l" aria-hidden="true">
+          <div class="pstep__num">5</div>
+        </div>
+        <div class="pstep__r">
+          <div class="pstep__t">시장별 게시판으로 이동</div>
+          <p class="pstep__d">관심 있는 시장에 맞는 게시판으로 이동해 필요한 자료를 찾아보세요.</p>
+          <div class="fork">
+            <a href="https://cafe.naver.com/f-e/cafes/31766176/menus/21" target="_blank" rel="noopener" class="fork__c">
+              <div class="fork__label">선물옵션 투자자라면</div>
+              <div class="fork__t">해외·국내선물</div>
+              <p class="fork__d">해외선물·국내선물 관련 시작 안내와 게시판을 확인하세요.</p>
+              <span class="fork__go">시작하기 보기 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </a>
+            <a href="https://cafe.naver.com/f-e/cafes/31766176/menus/63" target="_blank" rel="noopener" class="fork__c">
+              <div class="fork__label">주식·코인 투자자라면</div>
+              <div class="fork__t">주식 · 코인</div>
+              <p class="fork__d">주식·가상화폐 관련 시작 안내와 게시판을 확인하세요.</p>
+              <span class="fork__go">시작하기 보기 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /path -->
+
+    <div class="sec-next">
+      <span class="sec-next__label">다음 안내</span>
+      <a href="#s5" class="sec-next__btn">카페 이용 기본 안내 →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  05 · GUIDE
+══════════════════════════════════════════════ -->
+<section id="s5" data-step="5" class="sec sec--alt">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">05</span><span class="chap__l">GUIDE</span></div>
+    <h2>카페 이용<br><em>기본 안내</em></h2>
+
+    <h3>가입인사와 일반회원 등업</h3>
+    <p><strong>[0. 웰컴 무경차트 › 가입인사]</strong> 게시판에 글을 남기면 일반회원으로 자동 등업됩니다. 등업 후에는 스터디 자료, 질문 게시판 등 더 많은 게시판이 열립니다.</p>
+
+    <figure class="imgb">
+      <img src="guide_images/00c-greeting.png" alt="카페 왼쪽 메뉴에서 가입인사 게시판 위치" loading="lazy" style="max-width:220px;border-radius:var(--r-m);border:1px solid var(--line);">
+      <figcaption>카페 메뉴에서 <strong>[0. 웰컴 무경차트]</strong> 아래 가입인사 게시판을 찾아보세요.</figcaption>
+    </figure>
+
+    <figure class="imgb">
+      <img src="guide_images/00d-greeting-form.png" alt="가입인사 글쓰기 화면 — 나이, 관심 투자, 가입 경로, 얻고싶은 정보 등을 적는 양식" loading="lazy" style="border-radius:var(--r-m);border:1px solid var(--line);">
+      <figcaption>양식에 맞게 간단히 작성하시면 됩니다.</figcaption>
+    </figure>
+
+    <hr class="hr">
+
+    <h3>게시글 찾기</h3>
+    <ul class="list">
+      <li><strong>메인 검색창</strong> — 카페 왼쪽 프로필 영역 아래에서 전체 게시글을 한 번에 검색할 수 있습니다.</li>
+      <li><strong>게시판 세부 검색</strong> — 각 게시판 하단에서 기간·작성자·제목 등을 지정해 검색할 수 있습니다.</li>
+    </ul>
+
+    <figure class="imgb">
+      <img src="guide_images/10-search-main.png" alt="카페 왼쪽의 메인 검색창" loading="lazy" style="max-width:220px;border-radius:var(--r-m);border:1px solid var(--line);">
+      <figcaption>카페 왼쪽의 메인 검색창</figcaption>
+    </figure>
+
+    <figure class="imgb">
+      <img src="guide_images/11-search-board.png" alt="게시판 하단의 상세 검색창 — 기간, 검색 범위, 글작성자, 제목 입력칸" loading="lazy" style="border-radius:var(--r-m);border:1px solid var(--line);">
+      <figcaption>게시판 하단의 상세 검색창</figcaption>
+    </figure>
+
+    <hr class="hr">
+
+    <h3>질문과 소통</h3>
+    <p>일반회원이 되시면 <strong>[질문있어요]</strong>, <strong>[자유게시판]</strong>, <strong>[무경차트 후기]</strong> 게시판에 글을 남기실 수 있습니다.</p>
+    <div class="note note--warn">공개 게시글에는 연락처, 계좌번호 등 <b>개인정보를 남기지 않도록</b> 주의해 주세요.</div>
+
+    <hr class="hr">
+
+    <h3>회원 등급</h3>
+    <p>등급에 따라 이용할 수 있는 게시판이 달라집니다.</p>
+
+    <div class="grade-wrap">
+      <table class="grade-table">
+        <thead><tr><th style="width:30%">등급</th><th>조건</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="gname"><img src="guide_images/grade/01-newbie.png" alt="" width="14" height="14"><strong>신입회원</strong></div></td>
+            <td>카페 가입 후 첫 등급</td>
+          </tr>
+          <tr>
+            <td><div class="gname"><img src="guide_images/grade/02-normal.png" alt="" width="14" height="14"><strong>일반회원</strong></div></td>
+            <td>가입인사 작성 시 <strong>자동 등업</strong></td>
+          </tr>
+          <tr>
+            <td><div class="gname"><img src="guide_images/grade/03-good.png" alt="" width="14" height="14"><strong>우수회원</strong></div></td>
+            <td>가입 4주 후 · 게시글 20개 · 댓글 20개 충족 시 <strong>자동 등업</strong></td>
+          </tr>
+          <tr>
+            <td><div class="gname"><img src="guide_images/grade/04-medal.png" alt="" width="14" height="14"><strong>훈장</strong><span class="gpaid">정회원</span></div></td>
+            <td>정회원 결제 후 <strong>[훈장전용] 등업신청</strong> 게시판에서 별도 신청</td>
+          </tr>
+          <tr>
+            <td><div class="gname"><img src="guide_images/grade/05-elite.png" alt="" width="14" height="14"><strong>정예멤버</strong><span class="gpaid">정회원</span></div></td>
+            <td>훈장회원 중 정회원 3년 이상·결제 10회 이상 조건 충족 시 별도 신청</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sec-next">
+      <span class="sec-next__label">다음 안내</span>
+      <a href="#s6" class="sec-next__btn">정회원 안내 →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  06 · PREMIUM
+══════════════════════════════════════════════ -->
+<section id="s6" data-step="6" class="sec">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">06</span><span class="chap__l">PREMIUM</span></div>
+    <h2>정회원이 되면<br><em>무엇이 달라지나요?</em></h2>
+    <p class="lede">정회원(훈장 등급)이 되시면 아래 혜택을 이용하실 수 있습니다.</p>
+
+    <div class="pcards">
+      <div class="pcard2">
+        <div class="pcard2__n">혜택 1</div>
+        <div class="pcard2__t">전문가 최고급 노하우</div>
+        <p class="pcard2__d">숙련된 전문가가 엄선한 최고급 매매팁 게시글을 열람하실 수 있습니다.</p>
+      </div>
+      <div class="pcard2">
+        <div class="pcard2__n">혜택 2</div>
+        <div class="pcard2__t">무경차트 special 강의</div>
+        <p class="pcard2__d">무경차트 개발자가 직접 강의하는 특별 영상을 확인하실 수 있습니다.</p>
+      </div>
+      <div class="pcard2">
+        <div class="pcard2__n">혜택 3</div>
+        <div class="pcard2__t">CORE TAB 파동계산기</div>
+        <p class="pcard2__d">무경차트 자체 개발 프로그램으로, 파동 목표가를 계산하는 도구의 액세스키를 제공합니다.</p>
+      </div>
+    </div>
+
+    <div class="note note--tip">
+      정회원 신청은 무경차트 공식 홈페이지에서 하실 수 있습니다. 해외·국내선물과 주식·코인은 별도의 홈페이지를 운영합니다.
+    </div>
+
+    <a href="https://mukyungchart.com/" target="_blank" rel="noopener" class="pcta">
+      정회원 이용 안내 보기 (해외·국내선물)
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+
+    <div class="sec-next">
+      <span class="sec-next__label">다음 안내</span>
+      <a href="#s7" class="sec-next__btn">자주 묻는 질문 →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  07 · FAQ
+══════════════════════════════════════════════ -->
+<section id="s7" data-step="7" class="sec sec--alt">
+  <div class="sec__w">
+    <div class="chap"><span class="chap__n">07</span><span class="chap__l">FAQ</span></div>
+    <h2>자주 묻는<br><em>질문</em></h2>
+
+    <div class="faq">
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          가입인사를 작성했는데 등업이 되지 않아요.
+          <span class="faq-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a">가입인사 작성 후 일반회원 등업은 자동으로 처리됩니다. 등업이 되지 않는 경우 카페 공지사항을 먼저 확인해 주시고, 이후에도 해결되지 않으면 <a href="https://cafe.naver.com/pickm" target="_blank" rel="noopener">카페</a>의 질문 게시판에 문의해 주세요.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          원하는 게시판이나 자료를 찾지 못하겠어요.
+          <span class="faq-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a">카페 왼쪽의 메인 검색창이나 각 게시판 하단의 상세 검색을 이용해 보세요. 그래도 찾기 어려우시면 <strong>[질문있어요]</strong> 게시판에 문의해 주시면 안내해 드립니다.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          네이버 로그인이나 카페 가입이 되지 않아요.
+          <span class="faq-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a">네이버 로그인 또는 카페 가입 관련 문제는 네이버 고객센터에서 도움받으실 수 있습니다. 카페 가입이 완료되셨다면 <strong>[0. 웰컴 무경차트 › 가입인사]</strong> 게시판에 글을 남겨 주세요.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          정회원 신청 또는 방송 이용 방법이 궁금해요.
+          <span class="faq-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a">해외·국내선물 정회원 신청은 <a href="https://mukyungchart.com/" target="_blank" rel="noopener">mukyungchart.com</a>에서 하실 수 있습니다. 주식·코인 정회원 신청 홈페이지는 카페 공지사항에서 확인해 주세요.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          게시글에 개인정보를 남겨도 되나요?
+          <span class="faq-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+        </button>
+        <div class="faq-a">공개 게시글에는 연락처, 계좌번호 등 개인정보를 남기지 않도록 주의해 주세요. 운영 측에 개인 문의가 필요하신 경우 카페 공지사항에 안내된 문의 채널을 이용해 주세요.</div>
+      </div>
+
+    </div><!-- /faq -->
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+  FOOTER
+══════════════════════════════════════════════ -->
+<footer class="foot">
+  <a href="https://cafe.naver.com/pickm" target="_blank" rel="noopener" class="foot__cta">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    무경위너스클럽 카페 바로가기
+  </a>
+  <p class="foot__meta">
+    운영: <b>㈜플비(FULVI)</b> · 무경차트 공식 커뮤니티<br>
+    이 가이드의 글·이미지는 무경차트의 자산이며 무단 전재·복제·배포를 금합니다.<br>
+    최종 업데이트: <b id="lastUpdated">2026-11-30</b> · ⓒ 2026 무경차트
+  </p>
+</footer>
+
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 링크·콘텐츠 관리 (여기서 한꺼번에 수정) ── */
+  var CFG = {
+    cafeMain:     'https://cafe.naver.com/pickm',
+    cafeJoin:     'https://cafe.naver.com/ca-fe/cafes/31766176/menus/11/articles/write?boardType=L',
+    cafeStudy:    'https://cafe.naver.com/f-e/cafes/31766176/menus/20',
+    cafeLecture:  'https://cafe.naver.com/f-e/cafes/31766176/menus/16',
+    cafeSignals:  'https://cafe.naver.com/apal/11',   /* 확인 필요 */
+    cafeFutures:  'https://cafe.naver.com/f-e/cafes/31766176/menus/21',
+    cafeDomestic: 'https://cafe.naver.com/f-e/cafes/31766176/menus/22',
+    cafeStock:    'https://cafe.naver.com/f-e/cafes/31766176/menus/63',
+    homeFutures:  'https://mukyungchart.com/',
+    homeStocks:   null,  /* 확인 필요: 주식·코인 홈페이지 URL */
+    updated:      '2026-11-30'
+  };
+
+  /* ── 헤더 진행 표시 ── */
+  var fill    = document.getElementById('progFill');
+  var stepNow = document.getElementById('stepNow');
+  var stepAll = document.getElementById('stepAll');
+  var secs    = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+  var TOTAL   = secs.length;
+  if (stepAll) stepAll.textContent = TOTAL;
+
+  function onScroll() {
+    var mid = window.scrollY + window.innerHeight * 0.45;
+    var cur = 1;
+    secs.forEach(function(s){
+      if (s.offsetTop <= mid) cur = +s.dataset.step;
+    });
+    if (stepNow) stepNow.textContent = cur;
+    if (fill) fill.style.width = ((cur / TOTAL) * 100).toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ── FAQ 아코디언 ── */
+  var items = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  items.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    if (!btn) return;
+    btn.addEventListener('click', function(){
+      var open = item.classList.contains('is-open');
+      items.forEach(function(i){
+        i.classList.remove('is-open');
+        var b = i.querySelector('.faq-q');
+        if (b) b.setAttribute('aria-expanded','false');
+      });
+      if (!open){
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ── 최종 업데이트 날짜 ── */
+  var el = document.getElementById('lastUpdated');
+  if (el && CFG.updated) el.textContent = CFG.updated;
+
+  /* ── 해시 직접 진입 ── */
+  var hash = location.hash;
+  if (hash){
+    var target = document.querySelector(hash);
+    if (target){
+      setTimeout(function(){ target.scrollIntoView({behavior:'smooth'}); }, 100);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
